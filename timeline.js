@@ -166,17 +166,30 @@
   const cal = $(".cal");
   if (cal) {
     const board = $(".cal__board", cal), track = $(".cal__track", cal);
-    // Deccan's palette only: white paper, ink, one blue. Each note is the study's name and topic, nothing more.
+    // Deccan's palette only: white paper, ink, one blue. Each note is one highlight, nothing more.
     const SWATCH = [["#fff", "#111113"], ["#111113", "#f6f3f0"], ["#fff", "#111113"], ["#086ae3", "#fff"]];
     const TOPS = [108, 204, 132, 236, 104, 216, 144, 240, 116];
-    const short = e => e.title.split(":")[0].replace(/^Introducing (the )?/, "");
-    const cols = ENTRIES.map((e, i) => {
-      const { y, m } = ym(e.date), [bg, fg] = SWATCH[i % SWATCH.length];
-      return `<div class="cal__col"><div class="cal__ch"><b>${MON[m]}</b><span>${y}</span></div>
-        <a class="ev" href="${e.href}" target="_blank" rel="noopener" draggable="false" style="--bg:${bg};--fg:${fg};top:${TOPS[i % TOPS.length]}px">
-          <span class="ev__t">${short(e)}</span>
-          <span class="ev__d">${e.tag}</span>
-        </a></div>`;
+    // company highlights, oldest first: [when, year, what happened]
+    const MILESTONES = [
+      ["October", 2023, "Deccan AI founded in Hyderabad"],
+      ["June", 2024, "300,000+ hours of expert data delivered"],
+      ["September", 2024, "Deccan AI expands to Bengaluru, Bay Area"],
+      ["May", 2025, "Prosus Ventures backs Deccan AI"],
+      ["July", 2025, "500K+ experts, one home: Deccan AI Experts"],
+      ["December", 2025, "Launch of STARK RL Environments"],
+      ["March", 2026, "$25M Series A led by A91"],
+      ["Early June", 2026, "Attended CVPR with our biggest booth till date"],
+      ["Late June", 2026, "Grounded in Context debuts in Bengaluru"],
+      ["Early July", 2026, "Deccan AI x AWS ICML Jazz Night"],
+      ["Late July", 2026, "Introduces Bumblebee, data foundation for Physical AI"],
+      ["August", 2026, "Launch of the Data Partnership Program"],
+      ["Early September", 2026, "After Hours at ECCV with Google Cloud"],
+      ["Late September", 2026, "Big RL updates: Coding and Browser Gyms launch"],
+    ];
+    const cols = MILESTONES.map(([when, y, what], i) => {
+      const [bg, fg] = SWATCH[i % SWATCH.length];
+      return `<div class="cal__col"><div class="cal__ch"><b>${when}</b><span>${y}</span></div>
+        <div class="ev" style="--bg:${bg};--fg:${fg};top:${TOPS[i % TOPS.length]}px"><span class="ev__t">${what}</span></div></div>`;
     });
     const now = new Date();
     cols.push(`<div class="cal__col cal__col--today"><div class="cal__ch"><b>Today</b><span>${MON[now.getMonth()]} ${now.getFullYear()}</span></div></div>`);

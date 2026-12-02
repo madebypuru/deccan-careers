@@ -242,7 +242,7 @@
 
 /* Option 2 · text left, country switch right, that country's people sliding in two rows beneath */
 .lead .opt-tag{background:rgba(246,243,240,.08);color:rgba(246,243,240,.7)}
-.lead.lead--tabs{padding:120px 0;gap:56px;border-top:1px solid rgba(255,255,255,.06)}
+.lead.lead--tabs{padding:120px 0;gap:56px}
 .tm__top{position:relative;width:min(var(--shell),calc(100% - 2 * var(--gutter)));margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:48px}
 .lead--tabs .lead__head{width:auto;max-width:600px;align-items:flex-start;text-align:left}
 .lead--tabs .lead__head p{width:auto}

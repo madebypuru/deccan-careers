@@ -13,19 +13,21 @@
     io.observe(el);
   };
   const splitWords = el => {
+    if (el.dataset.split) return $$("span[data-w]", el);   // already split before first paint (inline script in the page)
     const walk = node => {
       if (node.nodeType === 3) {
         const frag = document.createDocumentFragment();
         node.textContent.split(/(\s+)/).forEach(w => {
           if (!w) return;
           if (/^\s+$/.test(w)) frag.append(w);
-          else { const s = document.createElement("span"); s.style.display = "inline-block"; s.textContent = w; frag.append(s); }
+          else { const s = document.createElement("span"); s.style.display = "inline-block"; s.dataset.w = ""; s.textContent = w; frag.append(s); }
         });
         node.replaceWith(frag);
       } else [...node.childNodes].forEach(walk);
     };
     walk(el);
-    return $$("span", el);
+    el.dataset.split = "1";
+    return $$("span[data-w]", el);
   };
 
   /* ---------- reveals ---------- */
@@ -177,8 +179,24 @@
 
   const track = $(".tl__track");
   if (track) {
-    // copy is Figma placeholder content
-    const ENTRIES = Array.from({ length: 8 }, () => ({ date: "July 2019", name: "V7 Darwin Beta at CVPR", img: "img/about/timeline.webp" }));
+    // photos are still the Figma placeholder
+    const IMG = "img/about/timeline.webp";
+    const ENTRIES = [
+      ["October 2023", "Deccan AI founded in Hyderabad"],
+      ["June 2024", "300,000+ hours of expert data delivered"],
+      ["September 2024", "Deccan AI expands to Bengaluru, Bay Area"],
+      ["May 2025", "Prosus Ventures backs Deccan AI"],
+      ["July 2025", "500K+ experts, one home: Deccan AI Experts"],
+      ["December 2025", "Launch of STARK RL Environments"],
+      ["March 2026", "$25M Series A led by A91"],
+      ["Early June 2026", "Attended CVPR with our biggest booth till date"],
+      ["Late June 2026", "Grounded in Context debuts in Bengaluru"],
+      ["Early July 2026", "Deccan AI x AWS ICML Jazz Night"],
+      ["Late July 2026", "Introduces Bumblebee, data foundation for Physical AI"],
+      ["August 2026", "Launch of the Data Partnership Program"],
+      ["Early September 2026", "After Hours at ECCV with Google Cloud"],
+      ["Late September 2026", "Big RL updates: Coding and Browser Gyms launch"],
+    ].map(([date, name]) => ({ date, name, img: IMG }));
     const ticks = '<div class="tl__ticks">' + "<i></i>".repeat(14) + "</div>";
     track.innerHTML = ENTRIES.map((e, i) => `
       <div class="tl__col tl__col--${i % 2 ? "b" : "a"}">
@@ -409,7 +427,7 @@
     ],
   };
   const accordion = region => {
-    const people = TEAMS[region.dataset.region], box = $(".people", region);
+    const people = peopleFor(region), box = $(".people", region);
     box.innerHTML = people.map((m, i) => `
       <div class="person${i ? "" : " is-on"}" tabindex="0" role="button" aria-label="${m.name}">
         <div class="person__glow" aria-hidden="true"><img src="img/about/glow-small.webp" alt=""><img src="img/hero-team-bg-blur.webp" alt=""></div>
@@ -424,9 +442,15 @@
       c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ctl.go(i, true); } });
     });
   };
+  // a region can bring its own people as JSON (the Experts About page does); otherwise it's a deccan.ai team above
+  const peopleFor = region => {
+    const own = $('script[type="application/json"]', region);
+    return own ? JSON.parse(own.textContent) : TEAMS[region.dataset.region];
+  };
+  const initials = n => n.split(" ").slice(0, 2).map(w => w[0]).join("");
   const card = m => `
       <div class="mate">
-        <div class="mate__card"><div><img src="${m.img}" alt="${m.name}" draggable="false"></div><a class="mate__in" href="${m.linkedin}" target="_blank" rel="noopener" draggable="false" aria-label="${m.name} on LinkedIn">${IN_ICON}</a></div>
+        <div class="mate__card"><div>${m.img ? `<img src="${m.img}" alt="${m.name}" draggable="false">` : `<span class="mate__ini" aria-hidden="true">${initials(m.name)}</span>`}</div>${m.linkedin ? `<a class="mate__in" href="${m.linkedin}" target="_blank" rel="noopener" draggable="false" aria-label="${m.name} on LinkedIn">${IN_ICON}</a>` : ""}</div>
         <div class="mate__who"><b>${m.name}</b><small><span>${m.role}</span><span>${m.cred}</span></small></div>
       </div>`;
   const marquee = (box, people, dir) => {
@@ -491,7 +515,7 @@
   };
   $$("[data-region]").forEach((region, ri) => {
     if (!region.closest(".lead--auto")) return accordion(region);
-    const people = TEAMS[region.dataset.region];
+    const people = peopleFor(region);
     $(".count", region).textContent = `${people.length} people`;
     const row = marquee($(".crew", region), people, ri % 2 ? 1 : -1);
     if (row) pauseButton($(".play", region), [row]);
