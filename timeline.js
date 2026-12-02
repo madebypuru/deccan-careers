@@ -189,7 +189,7 @@
     const cols = MILESTONES.map(([when, y, what], i) => {
       const [bg, fg] = SWATCH[i % SWATCH.length];
       return `<div class="cal__col"><div class="cal__ch"><b>${when}</b><span>${y}</span></div>
-        <div class="ev" style="--bg:${bg};--fg:${fg};top:${TOPS[i % TOPS.length]}px"><span class="ev__t">${what}</span></div></div>`;
+        <div class="ev" style="--bg:${bg};--fg:${fg};top:${TOPS[i % TOPS.length]}px"><div class="ev__p"><span class="ev__t">${what}</span></div></div></div>`;
     });
     const now = new Date();
     cols.push(`<div class="cal__col cal__col--today"><div class="cal__ch"><b>Today</b><span>${MON[now.getMonth()]} ${now.getFullYear()}</span></div></div>`);

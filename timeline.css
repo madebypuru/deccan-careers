@@ -69,10 +69,12 @@ body{overflow-x:clip}
 .cal__col--today::before{content:"";position:absolute;left:50%;top:76px;bottom:0;width:1px;background:linear-gradient(#086ae3,rgba(8,106,227,0))}
 /* faint week grid inside each month */
 .cal__col::after{content:"";position:absolute;left:0;right:0;top:76px;bottom:0;background-image:linear-gradient(90deg,rgba(17,17,19,.035) 1px,transparent 1px),linear-gradient(rgba(17,17,19,.035) 1px,transparent 1px);background-size:25% 100%,100% 56px;background-position:-1px 0,0 -1px;pointer-events:none}
-.ev{position:absolute;z-index:2;left:36px;right:36px;padding:20px 16px 16px;border-radius:4px;background:var(--bg);color:var(--fg,#111113);transform-origin:50% 0;box-shadow:0 1px 1px rgba(17,17,19,.06),0 6px 14px -4px rgba(17,17,19,.14),0 18px 28px -18px rgba(17,17,19,.24);transition:box-shadow .3s;clip-path:polygon(-60px -60px,calc(100% + 60px) -60px,calc(100% + 60px) calc(100% - 80px),calc(100% - 80px) calc(100% + 60px),-60px calc(100% + 60px))}
+/* the shadow sits on the note's outer layer as a drop shadow, so it follows the cut corner instead of being sliced by it */
+.ev{position:absolute;z-index:2;left:36px;right:36px;color:var(--fg,#111113);transform-origin:50% 0;filter:drop-shadow(0 1px 1px rgba(17,17,19,.07)) drop-shadow(0 6px 8px rgba(17,17,19,.1)) drop-shadow(0 14px 14px rgba(17,17,19,.08));transition:filter .3s}
+.ev__p{position:relative;padding:20px 16px 16px;border-radius:4px;background:var(--bg);clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
 .ev::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:19px;transform:translateX(-50%) rotate(var(--tape,-2deg));background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.65);box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.ev::after{content:"";position:absolute;right:0;bottom:0;width:20px;height:20px;clip-path:polygon(0 0,100% 0,0 100%);background:linear-gradient(135deg,rgba(0,0,0,.2),rgba(255,255,255,.45)),var(--bg)}
-.ev:hover{box-shadow:0 2px 2px rgba(17,17,19,.06),0 14px 24px -6px rgba(17,17,19,.2),0 30px 40px -22px rgba(17,17,19,.3)}
+.ev__p::after{content:"";position:absolute;right:0;bottom:0;width:20px;height:20px;clip-path:polygon(0 0,100% 0,0 100%);background:linear-gradient(135deg,rgba(0,0,0,.2),rgba(255,255,255,.45)),var(--bg)}
+.ev:hover{filter:drop-shadow(0 2px 2px rgba(17,17,19,.08)) drop-shadow(0 10px 12px rgba(17,17,19,.13)) drop-shadow(0 22px 20px rgba(17,17,19,.1))}
 .ev__t{display:block;font-size:17px;line-height:23px;font-weight:500;letter-spacing:-.3px;color:inherit;font-variation-settings:"opsz" 32}
 .ev__d{display:block;margin-top:8px;font-size:13px;line-height:18px;opacity:.6}
 
